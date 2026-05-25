@@ -11,6 +11,7 @@ import {
   Globe,
   Rocket,
   Headphones,
+  MapPin,
   Menu,
   X,
 } from "lucide-react";
@@ -19,6 +20,7 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { Icon } from "@/lib/icons";
 import { ThemeToggle } from "./ThemeToggle";
 import { LocaleToggle } from "./LocaleToggle";
+import { ScrollReveal } from "./ScrollReveal";
 
 function SocialIcon({ icon }: { icon: SocialLink["icon"] }) {
   switch (icon) {
@@ -53,6 +55,8 @@ export function HomeView({ content }: { content: Content }) {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-brand-blue selection:text-white pb-10 overflow-x-hidden">
+      <ScrollReveal />
+
       {/* Navbar */}
       <nav className="fixed top-0 w-full z-50 glass-panel border-b border-border">
         <div className="max-w-7xl mx-auto px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
@@ -129,75 +133,116 @@ export function HomeView({ content }: { content: Content }) {
       {/* Hero */}
       <section
         id="home"
-        className="pt-32 sm:pt-40 pb-16 sm:pb-20 px-6 max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16 relative"
+        className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 max-w-7xl mx-auto"
       >
-        <div className="absolute top-32 left-0 w-96 h-96 hero-glow rounded-full blur-[120px] -z-10 pointer-events-none" />
-        <div className="absolute inset-0 grid-bg -z-20 opacity-60 pointer-events-none" />
+        <div className="mesh-bg" aria-hidden="true" />
+        <div className="absolute inset-0 dot-bg -z-10 opacity-70 pointer-events-none" />
 
-        <div className="flex-1 space-y-6 sm:space-y-8 z-10 fade-up">
-          <div className="inline-block text-brand-blue font-semibold tracking-wide text-xs sm:text-sm uppercase">
-            {loc(content.profile.heroEyebrow)}
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tighter">
-            {content.profile.name},
-            <br />
-            <span className="text-foreground-muted">
-              {content.profile.credentials}
-            </span>
-          </h1>
-          <p className="text-foreground-muted text-base sm:text-lg max-w-xl leading-relaxed">
-            {loc(content.profile.bio)}
-          </p>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
-            <button
-              onClick={() => scrollTo("projects")}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-brand-blue text-white rounded-lg font-medium hover:bg-blue-700 transition-all flex items-center gap-2 shadow-[0_8px_30px_rgba(0,68,255,0.25)]"
-            >
-              {t("hero.viewPortfolio")} <ChevronRight size={18} />
-            </button>
-            <button
-              onClick={() => scrollTo("contact")}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-surface border border-border text-foreground rounded-lg font-medium hover:bg-surface-hover transition-all"
-            >
-              {t("hero.contactMe")}
-            </button>
-          </div>
-          <div className="flex items-center gap-3 pt-2 text-foreground-muted text-sm">
-            {content.profile.socials.map((s) => (
-              <a
-                key={s.id}
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-brand-blue hover:text-brand-blue transition-colors"
-              >
-                <SocialIcon icon={s.icon} />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex-1 relative w-full max-w-md lg:max-w-lg aspect-square lg:aspect-[4/5] rounded-2xl overflow-hidden glass-panel p-2 fade-up">
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent z-10 pointer-events-none" />
-          <Image
-            src={content.profile.portraitSrc}
-            alt={content.profile.name}
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover rounded-xl"
-            priority
-          />
-          <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 flex items-center gap-3 sm:gap-4 glass-panel px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-brand-orange rounded-full flex items-center justify-center">
-              <Rocket size={18} className="text-white" />
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+          <div className="space-y-7 sm:space-y-8 z-10 reveal is-visible">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-surface/60 backdrop-blur text-xs sm:text-sm font-medium text-foreground-muted">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-60 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-blue" />
+              </span>
+              {loc(content.profile.heroEyebrow)}
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-semibold text-foreground">
-                {loc(content.profile.currentFocusLabel)}
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] font-bold leading-[0.95] tracking-tighter">
+              <span className="gradient-text">{content.profile.name}</span>
+              <span className="block text-foreground-muted text-3xl sm:text-4xl lg:text-5xl mt-3 font-medium tracking-tight">
+                {content.profile.credentials}
+              </span>
+            </h1>
+            <p className="text-foreground-muted text-base sm:text-lg max-w-xl leading-relaxed">
+              {loc(content.profile.bio)}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+              <button
+                onClick={() => scrollTo("projects")}
+                className="group px-6 sm:px-8 py-3.5 sm:py-4 bg-brand-blue text-white rounded-full font-semibold hover:bg-blue-700 transition-all flex items-center gap-2 shadow-[0_12px_40px_-10px_var(--glow-blue)]"
+              >
+                {t("hero.viewPortfolio")}
+                <ChevronRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </button>
+              <button
+                onClick={() => scrollTo("contact")}
+                className="px-6 sm:px-8 py-3.5 sm:py-4 glass-panel text-foreground rounded-full font-semibold hover:bg-surface-hover transition-all"
+              >
+                {t("hero.contactMe")}
+              </button>
+            </div>
+            <div className="flex items-center gap-3 pt-2 text-foreground-muted text-sm">
+              {content.profile.socials.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="w-10 h-10 rounded-full border border-border flex items-center justify-center hover:border-brand-blue hover:text-brand-blue hover:-translate-y-0.5 transition-all"
+                >
+                  <SocialIcon icon={s.icon} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Portrait + bento tiles */}
+          <div className="relative w-full max-w-md lg:max-w-none mx-auto reveal reveal-delay-2 is-visible">
+            <div className="absolute -inset-8 -z-10 opacity-70">
+              <div
+                className="aurora-blob top-0 left-1/4 w-2/3 h-2/3"
+                style={{ background: "radial-gradient(circle, var(--glow-blue), transparent 60%)" }}
+              />
+              <div
+                className="aurora-blob bottom-0 right-0 w-1/2 h-1/2"
+                style={{ background: "radial-gradient(circle, var(--glow-violet), transparent 60%)" }}
+              />
+            </div>
+            <div className="relative aspect-[4/5] w-full rounded-3xl overflow-hidden glass-panel p-2">
+              <Image
+                src={content.profile.portraitSrc}
+                alt={content.profile.name}
+                fill
+                sizes="(max-width: 1024px) 90vw, 520px"
+                className="object-cover rounded-[1.4rem]"
+                priority
+              />
+              <div className="absolute inset-2 rounded-[1.4rem] bg-gradient-to-t from-background/70 via-transparent to-transparent pointer-events-none" />
+            </div>
+
+            {/* Floating bento mini-tiles */}
+            <div className="absolute -bottom-5 left-2 sm:-left-4 z-20 glass-panel rounded-2xl px-4 py-3 flex items-center gap-3 float-soft max-w-[80%]">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange to-brand-orange/70 flex items-center justify-center shrink-0">
+                <Rocket size={18} className="text-white" />
               </div>
-              <div className="text-[11px] sm:text-xs text-foreground-muted">
-                {loc(content.profile.currentFocusText)}
+              <div className="min-w-0">
+                <div className="text-xs sm:text-sm font-semibold text-foreground truncate">
+                  {loc(content.profile.currentFocusLabel)}
+                </div>
+                <div className="text-[11px] sm:text-xs text-foreground-muted truncate">
+                  {loc(content.profile.currentFocusText)}
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="absolute -top-4 -right-2 sm:-right-4 z-20 glass-panel rounded-2xl px-4 py-3 flex items-center gap-3 float-soft"
+              style={{ animationDelay: "1.5s" }}
+            >
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-blue to-brand-violet flex items-center justify-center shrink-0">
+                <MapPin size={18} className="text-white" />
+              </div>
+              <div>
+                <div className="text-[10px] sm:text-[11px] uppercase tracking-widest text-foreground-soft font-semibold">
+                  {t("hero.basedIn")}
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-foreground">
+                  {loc(content.profile.location)}
+                </div>
               </div>
             </div>
           </div>
@@ -207,28 +252,56 @@ export function HomeView({ content }: { content: Content }) {
       {/* Expertise */}
       <section
         id="expertise"
-        className="py-20 sm:py-24 px-6 max-w-7xl mx-auto relative"
+        className="py-20 sm:py-28 px-6 max-w-7xl mx-auto relative"
       >
-        <h2 className="text-2xl font-bold mb-10 sm:mb-12 flex items-center gap-4 before:content-[''] before:w-1 before:h-6 before:bg-brand-blue">
-          {loc(content.sections.expertise.title)}
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {content.expertise.map((item) => (
-            <div
-              key={item.id}
-              className="glass-panel p-7 sm:p-8 rounded-2xl hover:border-brand-blue/60 transition-all group"
-            >
-              <div className="w-12 h-12 bg-brand-blue-soft rounded-xl flex items-center justify-center text-brand-blue mb-6 group-hover:bg-brand-blue group-hover:text-white transition-all">
-                <Icon name={item.icon} size={22} />
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 sm:mb-16 reveal">
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-blue">
+              02 — {t("nav.expertise")}
+            </span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tighter text-foreground sm:text-right max-w-xl">
+            {loc(content.sections.expertise.title)}
+          </h2>
+        </div>
+        <div className="grid md:grid-cols-6 gap-5 sm:gap-6">
+          {content.expertise.map((item, idx) => {
+            const featured = idx === 0;
+            return (
+              <div
+                key={item.id}
+                className={`glass-panel card-hover gradient-border p-7 sm:p-8 rounded-2xl group reveal ${
+                  featured
+                    ? "md:col-span-3 md:row-span-2 md:p-10"
+                    : "md:col-span-3"
+                } ${
+                  idx === 0 ? "" : idx === 1 ? "reveal-delay-1" : "reveal-delay-2"
+                }`}
+              >
+                <div
+                  className={`rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-brand-blue to-brand-violet mb-6 transition-transform group-hover:scale-110 ${
+                    featured ? "w-14 h-14" : "w-12 h-12"
+                  }`}
+                >
+                  <Icon name={item.icon} size={featured ? 26 : 22} />
+                </div>
+                <h3
+                  className={`font-display font-bold mb-3 text-foreground tracking-tight ${
+                    featured ? "text-2xl sm:text-3xl" : "text-xl"
+                  }`}
+                >
+                  {loc(item.title)}
+                </h3>
+                <p
+                  className={`text-foreground-muted leading-relaxed ${
+                    featured ? "text-base" : "text-sm"
+                  }`}
+                >
+                  {loc(item.description)}
+                </p>
               </div>
-              <h3 className="text-xl font-bold mb-3 text-foreground">
-                {loc(item.title)}
-              </h3>
-              <p className="text-foreground-muted leading-relaxed text-sm">
-                {loc(item.description)}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -237,27 +310,40 @@ export function HomeView({ content }: { content: Content }) {
         id="experience"
         className="py-24 sm:py-32 px-6 max-w-4xl mx-auto flex flex-col items-center"
       >
-        <h2 className="text-3xl font-bold mb-16 sm:mb-20 relative text-foreground text-center">
-          {loc(content.sections.experience.title)}
-          <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-12 h-1 bg-brand-orange rounded-full"></span>
-        </h2>
+        <div className="flex flex-col items-center gap-3 mb-16 sm:mb-20 reveal">
+          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-orange">
+            03 — {t("nav.experience")}
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tighter text-foreground text-center">
+            {loc(content.sections.experience.title)}
+          </h2>
+        </div>
 
         <div className="w-full relative">
-          <div className="absolute left-3 top-2 bottom-6 w-px bg-border" />
+          <div className="absolute left-3 top-2 bottom-6 w-px bg-gradient-to-b from-brand-blue via-brand-violet to-brand-orange opacity-40" />
 
           <div className="space-y-14 sm:space-y-16">
-            {content.experiences.map((exp) => (
-              <div key={exp.id} className="relative pl-12 group">
+            {content.experiences.map((exp, i) => (
+              <div
+                key={exp.id}
+                className={`relative pl-12 group reveal ${
+                  i === 0
+                    ? ""
+                    : i === 1
+                      ? "reveal-delay-1"
+                      : "reveal-delay-2"
+                }`}
+              >
                 <div className="absolute left-0 top-1.5 w-6 h-6 rounded-full flex items-center justify-center bg-background">
                   {exp.current ? (
-                    <div className="w-3 h-3 rounded-full bg-brand-orange shadow-[0_0_15px_rgba(249,115,22,0.8)]" />
+                    <div className="w-3 h-3 rounded-full bg-brand-orange shadow-[0_0_15px_var(--color-brand-orange)]" />
                   ) : (
                     <div className="w-3 h-3 rounded-full border-2 border-foreground-soft bg-transparent" />
                   )}
                 </div>
 
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 mb-2">
-                  <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground tracking-tight">
                     {loc(exp.role)}
                   </h3>
                   <span
@@ -283,15 +369,24 @@ export function HomeView({ content }: { content: Content }) {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-16 sm:py-20 border-y border-border bg-surface/40">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 text-center divide-y md:divide-y-0 md:divide-x divide-border">
-          {content.stats.map((stat) => (
-            <div key={stat.id} className="pt-6 md:pt-0">
-              <div className="text-5xl lg:text-6xl font-black text-foreground mb-2 flex items-center justify-center">
+      {/* Stats — bento cards */}
+      <section className="py-16 sm:py-24 px-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          {content.stats.map((stat, idx) => (
+            <div
+              key={stat.id}
+              className={`glass-panel card-hover rounded-2xl p-7 sm:p-8 reveal ${
+                idx === 0
+                  ? ""
+                  : idx === 1
+                    ? "reveal-delay-1"
+                    : "reveal-delay-2"
+              }`}
+            >
+              <div className="font-display text-5xl lg:text-6xl font-bold text-foreground mb-2 flex items-baseline">
                 {stat.value}
                 <span
-                  className={`text-4xl ml-1 ${
+                  className={`text-3xl ml-1 ${
                     stat.accent === "orange"
                       ? "text-brand-orange"
                       : "text-brand-blue"
@@ -308,53 +403,82 @@ export function HomeView({ content }: { content: Content }) {
         </div>
       </section>
 
-      {/* Tech stack */}
-      <section className="pt-20 sm:pt-24 pb-12 px-6 max-w-7xl mx-auto text-center flex flex-col items-center">
-        <h3 className="text-lg font-bold text-foreground mb-2 tracking-wide">
+      {/* Tech stack — marquee */}
+      <section className="pt-20 sm:pt-24 pb-12 max-w-7xl mx-auto text-center flex flex-col items-center reveal">
+        <h3 className="font-display text-lg sm:text-xl font-bold text-foreground mb-2 tracking-tight px-6">
           {t("techStack.title")}
         </h3>
-        <p className="text-foreground-muted text-sm mb-10 max-w-lg mx-auto">
+        <p className="text-foreground-muted text-sm mb-10 max-w-lg mx-auto px-6">
           {t("techStack.subtitle")}
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16 opacity-70 text-foreground hover:opacity-100 transition-all duration-500">
-          <Icon name="code" size={36} />
-          <Icon name="database" size={36} />
-          <Icon name="layout" size={36} />
-          <Icon name="github" size={36} />
-          <Icon name="settings" size={36} />
+        <div className="marquee w-full">
+          <div className="marquee-track text-foreground-muted">
+            {Array.from({ length: 2 }).map((_, group) => (
+              <div
+                key={group}
+                className="flex items-center gap-16 px-8"
+                aria-hidden={group === 1}
+              >
+                <Icon name="code" size={36} />
+                <Icon name="database" size={36} />
+                <Icon name="layout" size={36} />
+                <Icon name="github" size={36} />
+                <Icon name="settings" size={36} />
+                <Icon name="code" size={36} />
+                <Icon name="database" size={36} />
+                <Icon name="layout" size={36} />
+                <Icon name="github" size={36} />
+                <Icon name="settings" size={36} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Projects */}
-      <section id="projects" className="py-20 sm:py-24 px-6 max-w-7xl mx-auto">
-        <div className="flex justify-between items-end mb-10 sm:mb-12 gap-4">
-          <h2 className="text-2xl font-bold flex items-center gap-4 before:content-[''] before:w-1 before:h-6 before:bg-brand-orange">
+      <section id="projects" className="py-20 sm:py-28 px-6 max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 sm:mb-16 reveal">
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-orange">
+              04 — {t("nav.projects")}
+            </span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tighter text-foreground sm:text-right max-w-xl">
             {loc(content.sections.projects.title)}
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {content.projects.map((p) => (
+        <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+          {content.projects.map((p, i) => (
             <article
               key={p.id}
-              className="group rounded-2xl overflow-hidden glass-panel"
+              className={`group card-hover rounded-3xl overflow-hidden glass-panel reveal ${
+                i === 0 ? "md:col-span-2" : ""
+              } ${i === 1 ? "reveal-delay-1" : i === 2 ? "reveal-delay-2" : ""}`}
             >
-              <div className="h-56 sm:h-64 w-full relative overflow-hidden bg-surface">
+              <div
+                className={`relative overflow-hidden bg-surface ${
+                  i === 0
+                    ? "h-64 sm:h-80 md:h-96"
+                    : "h-56 sm:h-64"
+                }`}
+              >
                 <div
                   className={`absolute inset-0 ${
                     p.accent === "orange"
-                      ? "bg-gradient-to-br from-brand-orange/15 to-transparent"
-                      : "bg-gradient-to-br from-brand-blue/15 to-transparent"
+                      ? "bg-gradient-to-br from-brand-orange/25 via-brand-orange/5 to-transparent"
+                      : "bg-gradient-to-br from-brand-blue/25 via-brand-violet/10 to-transparent"
                   }`}
                 />
-                <div className="absolute inset-0 group-hover:scale-105 transition-transform duration-700 flex items-center justify-center">
+                <div className="absolute inset-0 dot-bg opacity-40 pointer-events-none" />
+                <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 group-hover:scale-110">
                   <Icon
                     name={p.icon}
-                    size={72}
+                    size={i === 0 ? 120 : 80}
                     className={
                       p.accent === "orange"
-                        ? "text-brand-orange/30"
-                        : "text-brand-blue/30"
+                        ? "text-brand-orange/40"
+                        : "text-brand-blue/40"
                     }
                   />
                 </div>
@@ -364,13 +488,17 @@ export function HomeView({ content }: { content: Content }) {
                   {p.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[11px] font-bold uppercase tracking-wider text-foreground-muted bg-surface border border-border px-2 py-1 rounded"
+                      className="text-[11px] font-bold uppercase tracking-wider text-foreground-muted bg-surface border border-border px-2 py-1 rounded-full"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-brand-blue transition-colors">
+                <h3
+                  className={`font-display font-bold text-foreground mb-2 group-hover:text-brand-blue transition-colors tracking-tight ${
+                    i === 0 ? "text-2xl sm:text-3xl" : "text-xl"
+                  }`}
+                >
                   {loc(p.title)}
                 </h3>
                 <p className="text-sm text-foreground-muted mb-6 leading-relaxed">
@@ -398,14 +526,18 @@ export function HomeView({ content }: { content: Content }) {
           id="education"
           className="py-16 sm:py-20 px-6 max-w-4xl mx-auto"
         >
-          <h2 className="text-2xl font-bold mb-10 flex items-center gap-4 before:content-[''] before:w-1 before:h-6 before:bg-brand-blue">
-            {loc(content.sections.education.title)}
-          </h2>
+          <div className="flex items-center gap-3 mb-10 reveal">
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-blue">
+              05 — {t("education.title")}
+            </span>
+            <span className="h-px flex-1 bg-border" />
+          </div>
+          <h2 className="sr-only">{loc(content.sections.education.title)}</h2>
           <div className="grid sm:grid-cols-2 gap-6">
             {content.educations.map((edu) => (
               <div
                 key={edu.id}
-                className="glass-panel p-6 rounded-2xl"
+                className="glass-panel card-hover p-6 rounded-2xl reveal"
               >
                 <h3 className="text-lg font-bold text-foreground mb-1">
                   {loc(edu.degree)}
@@ -426,18 +558,22 @@ export function HomeView({ content }: { content: Content }) {
       )}
 
       {/* Lifestyle */}
-      <section className="py-12 px-6 max-w-5xl mx-auto">
-        <div className="glass-panel p-10 md:p-14 rounded-3xl relative overflow-hidden">
-          <div className="absolute right-0 bottom-0 pointer-events-none opacity-20">
-            <Headphones size={220} className="text-brand-blue -mb-12 -mr-12" />
+      <section className="py-12 px-6 max-w-5xl mx-auto reveal">
+        <div className="glass-panel gradient-border p-10 md:p-14 rounded-3xl relative overflow-hidden">
+          <div className="absolute -right-10 -bottom-10 pointer-events-none opacity-20">
+            <Headphones size={260} className="text-brand-blue" />
           </div>
+          <div
+            className="absolute -left-20 -top-20 w-72 h-72 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, var(--glow-violet), transparent 70%)" }}
+          />
           <div className="relative z-10 grid md:grid-cols-[1fr_auto] gap-8 items-center">
             <div>
               <div className="flex items-center gap-2 text-brand-orange text-sm font-bold tracking-wider mb-4 uppercase">
                 <span className="w-6 h-0.5 bg-brand-orange"></span>{" "}
                 {loc(content.lifestyle.eyebrow)}
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tighter">
                 {loc(content.lifestyle.title)}
               </h2>
               <p className="text-foreground-muted">
@@ -463,14 +599,17 @@ export function HomeView({ content }: { content: Content }) {
       {/* Contact */}
       <section
         id="contact"
-        className="py-20 sm:py-24 px-6 relative flex flex-col items-center"
+        className="py-20 sm:py-28 px-6 relative flex flex-col items-center"
       >
-        <div className="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-brand-blue/5 to-transparent pointer-events-none z-0" />
-        <div className="max-w-xl w-full text-center relative z-10">
-          <h2 className="text-3xl font-bold mb-4 text-foreground">
+        <div className="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-brand-blue/8 via-brand-violet/4 to-transparent pointer-events-none z-0" />
+        <div className="max-w-xl w-full text-center relative z-10 reveal">
+          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-blue mb-3 block">
+            06 — {t("nav.contact")}
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 text-foreground tracking-tighter">
             {loc(content.contact.heading)}
           </h2>
-          <p className="text-foreground-muted text-sm mb-10">
+          <p className="text-foreground-muted text-sm sm:text-base mb-10">
             {loc(content.contact.body)}
           </p>
 
@@ -578,10 +717,10 @@ export function HomeView({ content }: { content: Content }) {
       <footer className="border-t border-border pt-16 pb-8 px-6 mt-16 relative z-10 w-full bg-surface/40">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-12">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-2 text-foreground">
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-2 text-foreground">
               {loc(content.footer.headline)}{" "}
               <br />
-              <span className="text-brand-blue">
+              <span className="gradient-text">
                 {loc(content.footer.headlineAccent)}
               </span>
             </h2>
