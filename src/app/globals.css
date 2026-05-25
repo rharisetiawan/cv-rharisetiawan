@@ -1,16 +1,61 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-brand-blue: #0044ff;
+  --color-brand-blue-soft: rgba(0, 68, 255, 0.12);
   --color-brand-orange: #f97316;
-  --color-dark-bg: #0f1015;
-  --color-card-bg: #1a1b23;
-  --color-card-border: #282a36;
+  --color-brand-orange-soft: rgba(249, 115, 22, 0.14);
+
+  --color-background: var(--app-bg);
+  --color-elevated: var(--app-bg-elevated);
+  --color-surface: var(--app-surface);
+  --color-surface-hover: var(--app-surface-hover);
+  --color-border: var(--app-border);
+  --color-foreground: var(--app-text);
+  --color-foreground-muted: var(--app-text-muted);
+  --color-foreground-soft: var(--app-text-soft);
+
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
 }
 
-:root {
-  --background: var(--color-dark-bg);
-  --foreground: #f3f4f6;
+/* Light theme (default) */
+:root,
+:root.light {
+  --app-bg: #f7f8fb;
+  --app-bg-elevated: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-hover: #f1f3f7;
+  --app-border: #e6e8ee;
+  --app-text: #0c1020;
+  --app-text-muted: #4b5563;
+  --app-text-soft: #6b7280;
+  --app-ring: rgba(0, 68, 255, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glow-blue: rgba(0, 68, 255, 0.16);
+  --grid-color: rgba(15, 23, 42, 0.06);
+}
+
+/* Dark theme */
+:root.dark {
+  --app-bg: #0a0b10;
+  --app-bg-elevated: #12131b;
+  --app-surface: #161823;
+  --app-surface-hover: #1f2230;
+  --app-border: #262a3a;
+  --app-text: #f3f4f6;
+  --app-text-muted: #9ca3af;
+  --app-text-soft: #6b7280;
+  --app-ring: rgba(0, 68, 255, 0.55);
+  --glass-bg: rgba(22, 24, 35, 0.6);
+  --glow-blue: rgba(0, 68, 255, 0.32);
+  --grid-color: rgba(255, 255, 255, 0.05);
 }
 
 html {
@@ -18,22 +63,104 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-sans);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
-/* Custom Utilities for aesthetic */
-.glass-effect {
-  background: rgba(26, 27, 35, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-card-border);
+/* Aesthetic utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--app-border);
 }
 
 .gradient-text {
-  background: linear-gradient(to right, #ffffff, #9ca3af);
+  background: linear-gradient(
+    to right,
+    var(--app-text),
+    var(--app-text-muted)
+  );
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-glow {
+  background: radial-gradient(
+    closest-side,
+    var(--glow-blue),
+    transparent
+  );
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.7),
+    transparent 70%
+  );
+}
+
+@keyframes equalizer {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: equalizer 1.2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+/* Form controls inherit the theme */
+input,
+textarea,
+select {
+  background-color: var(--app-bg-elevated);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--app-text-soft);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
 }
