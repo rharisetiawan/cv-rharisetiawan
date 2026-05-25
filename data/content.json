@@ -1,0 +1,350 @@
+{
+  "profile": {
+    "name": "R. Hari Setiawan",
+    "credentials": "S.Kom., M.M.",
+    "heroEyebrow": {
+      "id": "Profesional Kreatif & Berbasis Data",
+      "en": "Creative & Data-Driven Professional"
+    },
+    "tagline": {
+      "id": "Menjembatani kode dan nilai bisnis",
+      "en": "Bridging the gap between code and business value"
+    },
+    "bio": {
+      "id": "Fokus membangun sistem data yang scalable dan membimbing tim menuju keunggulan operasional. Berpengalaman lintas peran dari pengembangan, manajemen proyek, hingga strategi eksekutif.",
+      "en": "Focused on building scalable data systems and guiding teams to operational excellence. Experienced across engineering, project management, and executive strategy."
+    },
+    "portraitSrc": "/portrait.png",
+    "currentFocusLabel": {
+      "id": "Fokus Saat Ini",
+      "en": "Current Focus"
+    },
+    "currentFocusText": {
+      "id": "Memimpin operasional DeskTeam360",
+      "en": "Scaling DeskTeam360 Operations"
+    },
+    "email": "rhari.setiawan@gmail.com",
+    "location": {
+      "id": "Garut, Indonesia",
+      "en": "Garut, Indonesia"
+    },
+    "socials": [
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/",
+        "icon": "linkedin"
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "url": "https://github.com/rharisetiawan",
+        "icon": "github"
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "url": "mailto:rhari.setiawan@gmail.com",
+        "icon": "mail"
+      }
+    ]
+  },
+  "sections": {
+    "expertise": {
+      "id": "expertise",
+      "title": {
+        "id": "Kompetensi Inti",
+        "en": "Core Competencies"
+      }
+    },
+    "experience": {
+      "id": "experience",
+      "title": {
+        "id": "Perjalanan Karier",
+        "en": "Experience Timeline"
+      }
+    },
+    "projects": {
+      "id": "projects",
+      "title": {
+        "id": "Proyek Pilihan",
+        "en": "Featured Projects"
+      }
+    },
+    "education": {
+      "id": "education",
+      "title": {
+        "id": "Pendidikan",
+        "en": "Education"
+      }
+    },
+    "stats": {
+      "id": "stats",
+      "title": {
+        "id": "Sekilas Angka",
+        "en": "By the Numbers"
+      }
+    },
+    "contact": {
+      "id": "contact",
+      "title": {
+        "id": "Mari Terhubung",
+        "en": "Get In Touch"
+      }
+    }
+  },
+  "stats": [
+    {
+      "id": "years",
+      "value": 10,
+      "suffix": "+",
+      "label": {
+        "id": "Tahun Pengalaman",
+        "en": "Years Experience"
+      },
+      "accent": "blue"
+    },
+    {
+      "id": "projects",
+      "value": 50,
+      "suffix": "+",
+      "label": {
+        "id": "Proyek Selesai",
+        "en": "Projects Completed"
+      },
+      "accent": "blue"
+    },
+    {
+      "id": "clients",
+      "value": 500,
+      "suffix": "+",
+      "label": {
+        "id": "Klien dari Berbagai Daerah",
+        "en": "Clients Across Regions"
+      },
+      "accent": "orange"
+    }
+  ],
+  "expertise": [
+    {
+      "id": "data-driven",
+      "icon": "bar-chart",
+      "title": {
+        "id": "Manajemen Berbasis Data",
+        "en": "Data-Driven Management"
+      },
+      "description": {
+        "id": "Memanfaatkan analitik data untuk mendorong keputusan strategis dan mengoptimalkan alur kerja operasional secara presisi.",
+        "en": "Leveraging data analytics to drive strategic business decisions and optimize operational workflows with precision."
+      }
+    },
+    {
+      "id": "operational-excellence",
+      "icon": "settings",
+      "title": {
+        "id": "Keunggulan Operasional",
+        "en": "Operational Excellence"
+      },
+      "description": {
+        "id": "Mengimplementasikan proses yang terstruktur dan mengelola tim lintas fungsi untuk memastikan efisiensi dan delivery yang tinggi.",
+        "en": "Implementing streamlined processes and managing cross-functional teams to ensure high efficiency and delivery."
+      }
+    },
+    {
+      "id": "strategy-execution",
+      "icon": "target",
+      "title": {
+        "id": "Eksekusi Strategi",
+        "en": "Strategy Execution"
+      },
+      "description": {
+        "id": "Menerjemahkan tujuan korporat menjadi rencana kerja yang actionable dan memastikan proyek selesai dengan kualitas terjaga.",
+        "en": "Translating corporate goals into actionable blueprints and ensuring robust project completions."
+      }
+    }
+  ],
+  "experiences": [
+    {
+      "id": "director-of-production",
+      "role": {
+        "id": "Director of Production",
+        "en": "Director of Production"
+      },
+      "organization": "DeskTeam360",
+      "period": "2025 — Sekarang",
+      "description": {
+        "id": "Mengawal pipeline produksi end-to-end, mengoptimalkan alokasi sumber daya, dan menjalankan inisiatif strategis pertumbuhan.",
+        "en": "Overseeing end-to-end production pipelines, optimizing resource allocation, and driving strategic growth initiatives."
+      },
+      "current": true
+    },
+    {
+      "id": "project-manager",
+      "role": {
+        "id": "Project Manager",
+        "en": "Project Manager"
+      },
+      "organization": "DeskTeam360",
+      "period": "2023 — 2025",
+      "description": {
+        "id": "Mengelola tim lintas fungsi untuk menyelesaikan proyek software bernilai tinggi tepat waktu dan sesuai anggaran.",
+        "en": "Managed cross-functional teams to deliver high-stakes software projects on time and within budget."
+      },
+      "current": false
+    },
+    {
+      "id": "dosen-praktisi",
+      "role": {
+        "id": "Dosen Praktisi",
+        "en": "Practitioner Lecturer"
+      },
+      "organization": "UNIGA",
+      "period": "2022 — Sekarang",
+      "description": {
+        "id": "Membimbing talenta teknologi generasi baru dengan menjembatani teori akademis dan tuntutan praktis industri.",
+        "en": "Mentoring the next generation of tech talent, bridging academic theory with practical industry demands."
+      },
+      "current": true
+    }
+  ],
+  "educations": [
+    {
+      "id": "magister-manajemen",
+      "degree": {
+        "id": "Magister Manajemen (M.M.)",
+        "en": "Master of Management (M.M.)"
+      },
+      "institution": "Pascasarjana",
+      "period": "—",
+      "description": {
+        "id": "Fokus pada manajemen strategis dan organisasi.",
+        "en": "Focus on strategic management and organizational leadership."
+      }
+    },
+    {
+      "id": "sarjana-komputer",
+      "degree": {
+        "id": "Sarjana Komputer (S.Kom.)",
+        "en": "Bachelor of Computer Science (S.Kom.)"
+      },
+      "institution": "Universitas",
+      "period": "—",
+      "description": {
+        "id": "Dasar rekayasa perangkat lunak dan sistem informasi.",
+        "en": "Foundations in software engineering and information systems."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "dashteam360",
+      "title": {
+        "id": "DashTeam360 Information Program",
+        "en": "DashTeam360 Information Program"
+      },
+      "description": {
+        "id": "Portal administratif menyeluruh untuk kontrol proses, memantau siklus operasional logistik di berbagai wilayah.",
+        "en": "A comprehensive administrative portal for process control, tracking operational cycles in logistics across regions."
+      },
+      "tags": ["UX/UI", "Dashboard"],
+      "icon": "layout",
+      "accent": "orange"
+    },
+    {
+      "id": "data-indexing",
+      "title": {
+        "id": "Automated Data Indexing System",
+        "en": "Automated Data Indexing System"
+      },
+      "description": {
+        "id": "Kerangka kerja data mining berbasis cloud untuk otomatisasi pengumpulan data dan mempercepat sinkronisasi dataset.",
+        "en": "Cloud-based data mining framework to automate data gathering, enhancing dataset synchronization and review speeds."
+      },
+      "tags": ["Data", "Enterprise"],
+      "icon": "database",
+      "accent": "blue"
+    }
+  ],
+  "lifestyle": {
+    "eyebrow": {
+      "id": "Gaya Hidup",
+      "en": "Lifestyle"
+    },
+    "title": {
+      "id": "Menemukan ritme di luar kode.",
+      "en": "Finding rhythm outside of code."
+    },
+    "body": {
+      "id": "Keseimbangan adalah kunci kesuksesan engineering. Bagi saya, itu adalah denyut dan ritme musik.",
+      "en": "Balance is key to engineering success. For me, it is the beat and rhythm of music."
+    }
+  },
+  "contact": {
+    "heading": {
+      "id": "Mari Terhubung",
+      "en": "Get In Touch"
+    },
+    "body": {
+      "id": "Ingin berkolaborasi atau butuh solusi enterprise? Mari diskusi.",
+      "en": "Looking to collaborate or need enterprise solutions? Let's discuss."
+    },
+    "formLabels": {
+      "name": {
+        "id": "Nama / Brand",
+        "en": "Name / Brand"
+      },
+      "email": {
+        "id": "Alamat Email",
+        "en": "Email Address"
+      },
+      "subject": {
+        "id": "Subjek",
+        "en": "Subject"
+      },
+      "message": {
+        "id": "Pesan",
+        "en": "Message"
+      },
+      "submit": {
+        "id": "Kirim Pesan",
+        "en": "Send Message"
+      },
+      "preferEmail": {
+        "id": "Lebih suka via email?",
+        "en": "Prefer sending an email?"
+      }
+    },
+    "placeholders": {
+      "name": {
+        "id": "Nama Anda",
+        "en": "John Doe"
+      },
+      "email": {
+        "id": "anda@email.com",
+        "en": "john@example.com"
+      },
+      "subject": {
+        "id": "Inquiry Proyek",
+        "en": "Project Inquiry"
+      },
+      "message": {
+        "id": "Ceritakan tentang proyek menarik Anda...",
+        "en": "Tell me about your exciting project..."
+      }
+    }
+  },
+  "footer": {
+    "headline": {
+      "id": "Mari Bangun Sesuatu yang",
+      "en": "Let's Build Something"
+    },
+    "headlineAccent": {
+      "id": "Berkesan.",
+      "en": "Great."
+    },
+    "body": {
+      "id": "Terbuka untuk kolaborasi pada integrasi data dan arsitektur komputasi.",
+      "en": "Open for collaboration on data integration and computing architecture."
+    }
+  }
+}
